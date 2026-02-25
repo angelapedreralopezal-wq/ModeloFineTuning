@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/alumnadotarde/Descargas/ModeloFineTuning/venv_finetuning
+set -gx VIRTUAL_ENV /home/alumnadotarde/Documentos/ModelosIA/ModeloFineTuning/venv_finetuning
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

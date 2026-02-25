@@ -1,4 +1,4 @@
-#!/home/alumnadotarde/Descargas/ModeloFineTuning/venv_finetuning/bin/python3
+#!/home/alumnadotarde/Documentos/ModelosIA/ModeloFineTuning/venv_finetuning/bin/python3
 # -*- coding: utf-8 -*-
 import re
 import sys

@@ -33,14 +33,14 @@ def compute_metrics(eval_pred):
 
 
 # 5. Configuración del entrenamiento
-# training_args = TrainingArguments(
-#     output_dir="./results",
-#     evaluation_strategy="epoch",
-#     learning_rate=2e-5,
-#     per_device_train_batch_size=8, # Tamaño pequeño para ordenadores básicos
-#     num_train_epochs=1,            # Solo una vuelta para probar
-#     weight_decay=0.01,
-# )
+training_args = TrainingArguments(
+    output_dir="./results",
+    evaluation_strategy="epoch",
+    learning_rate=2e-5,
+    per_device_train_batch_size=8, # Tamaño pequeño para ordenadores básicos
+    num_train_epochs=1,            # Solo una vuelta para probar
+    weight_decay=0.01,
+)
 
 training_args = TrainingArguments(
     output_dir="./results",

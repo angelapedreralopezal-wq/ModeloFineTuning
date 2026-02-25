@@ -38,7 +38,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV=/home/alumnadotarde/Descargas/ModeloFineTuning/venv_finetuning
+VIRTUAL_ENV=/home/alumnadotarde/Documentos/ModelosIA/ModeloFineTuning/venv_finetuning
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"
