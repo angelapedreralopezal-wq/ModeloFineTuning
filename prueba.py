@@ -12,42 +12,32 @@ from transformers import (
 )
 import evaluate
 
-# ==============================
-# 1️⃣ CARGAR DATASETS Y UNIRLOS
-# ==============================
-products = pd.read_csv("product_info.csv")
+# Cargar el dataset
 reviews = pd.read_csv("reviews.csv")
 
-# LEFT JOIN para mantener todas las reviews
-merged = reviews.merge(products, on="product_id", how="left")
+print("Primeras filas del dataset de reviews:")
+print(reviews.head())
+print("\nInformación del dataset:")
+print(reviews.info())
 
-print("Primeras filas del merge:")
-print(merged.head())
-print("\nInformación del merge:")
-print(merged.info())
-
-# ==============================
-# 2️⃣ SELECCIONAR COLUMNAS ÚTILES Y LIMPIAR
-# ==============================
-df = merged[["review_text", "is_recommended"]].dropna()
+# Seleccionamos solo las columnas relevantes y limpiamos los datos
+df = reviews[["review_text", "is_recommended"]].dropna()
 df["label"] = df["is_recommended"].astype(int)
 df = df[["review_text", "label"]]
+
+df = df.sample(n=1000, random_state=42) # Usamos una muestra de 1000 reviews para acelerar el proceso de entrenamiento
 
 print(f"\nShape del dataset limpio: {df.shape}")
 print(df.head())
 
-# ==============================
-# 3️⃣ CONVERTIR A DATASET DE HUGGING FACE
-# ==============================
+# Convertir a Hugging Face Dataset
 dataset = Dataset.from_pandas(df)
 dataset = dataset.train_test_split(test_size=0.2, seed=42)
 
 train_dataset = dataset["train"]
 test_dataset = dataset["test"]
 
-# ==============================
-# 4️⃣ TOKENIZACIÓN
-# ==============================
+# Tokenización
 tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
 
 def tokenize_function(examples):
@@ -56,17 +46,13 @@ def tokenize_function(examples):
 tokenized_train = train_dataset.map(tokenize_function, batched=True)
 tokenized_test = test_dataset.map(tokenize_function, batched=True)
 
-# ==============================
-# 5️⃣ CARGAR MODELO PREENTRENADO
-# ==============================
+# Cargar modelo pre-entrenado
 model = AutoModelForSequenceClassification.from_pretrained(
     "distilbert-base-uncased",
     num_labels=2
 )
 
-# ==============================
-# 6️⃣ MÉTRICAS
-# ==============================
+# Métrica de evaluación
 metric = evaluate.load("accuracy")
 
 def compute_metrics(eval_pred):
@@ -74,21 +60,17 @@ def compute_metrics(eval_pred):
     predictions = np.argmax(logits, axis=-1)
     return metric.compute(predictions=predictions, references=labels)
 
-# ==============================
-# 7️⃣ ARGUMENTOS DE ENTRENAMIENTO
-# ==============================
+# Configuración del entrenamiento
 training_args = TrainingArguments(
     output_dir="./results",
-    evaluation_strategy="epoch",
+    eval_strategy="epoch",
     learning_rate=2e-5,
     per_device_train_batch_size=8,
     num_train_epochs=2,
     weight_decay=0.01,
 )
 
-# ==============================
-# 8️⃣ ENTRENADOR Y FINE-TUNING
-# ==============================
+# Entrenar modelo
 trainer = Trainer(
     model=model,
     args=training_args,

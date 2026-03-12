@@ -42,16 +42,6 @@ training_args = TrainingArguments(
     weight_decay=0.01,
 )
 
-training_args = TrainingArguments(
-    output_dir="./results",
-    logging_steps=50,  # reemplaza evaluation_strategy
-    learning_rate=2e-5,
-    per_device_train_batch_size=8,
-    num_train_epochs=1,
-    weight_decay=0.01,
-)
-
-
 # 6. Entrenador (Trainer)
 trainer = Trainer(
     model=model,
